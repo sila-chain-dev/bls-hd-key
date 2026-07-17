@@ -1,8 +1,8 @@
 # BLS HD Key Utilities
 
-![npm (tag)](https://img.shields.io/npm/v/@chainsafe/bls-hd-key/latest)
+![npm (tag)](https://img.shields.io/npm/v/@sila-chain/bls-hd-key/latest)
 [![Discord](https://img.shields.io/discord/593655374469660673.svg?label=Discord&logo=discord)](https://discord.gg/aMxzVcr)
-![GitHub](https://img.shields.io/github/license/chainsafe/bls-hd-key)
+![GitHub](https://img.shields.io/github/license/sila-chain-dev/bls-hd-key)
 ![ES Version](https://img.shields.io/badge/ES-2020-yellow)
 ![Node Version](https://img.shields.io/badge/node-12.x-green)
 
@@ -13,16 +13,16 @@ Utility functions for managing BLS heirarchical deterministic accounts.
 3. Convert a standard path into an array of indices
 4. Create a decendent private key from a private key and array of indices
 
-Implementation is following EIPS: [EIP-2334](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2334.md), [EIP-2333](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2333.md)
+Implementation is following SIPS: [SIP-2334](https://github.com/sila-chain-dev/SIPs/blob/master/SIPS/sip-2334.md), [SIP-2333](https://github.com/sila-chain-dev/SIPs/blob/master/SIPS/sip-2333.md)
 
-For a higher-level interface, see [@chainsafe/bls-keygen](https://github.com/chainsafe/bls-keygen).
+For a higher-level interface, see [@sila-chain/bls-keygen](https://github.com/sila-chain-dev/bls-keygen).
 
 ### Example
 ```typescript
 
-import {deriveMasterSK, deriveChildSK, deriveChildSKMultiple, pathToIndices} from "@chainsafe/bls-hd-key";
+import {deriveMasterSK, deriveChildSK, deriveChildSKMultiple, pathToIndices} from "@sila-chain/bls-hd-key";
 
-// Create master private key (according to EIP-2333)
+// Create master private key (according to SIP-2333)
 
 const entropy: Uint8Array = Uint8Array.from(...);
 const masterKey: Uint8Array = deriveMasterSK(entropy);
@@ -32,7 +32,7 @@ const masterKey: Uint8Array = deriveMasterSK(entropy);
 const childIndex: number = ...;
 const childKey: Uint8Array = deriveChildSK(masterKey, childIndex);
 
-// Convert a "path" into an array of indices (using validation rules of EIP-2334)
+// Convert a "path" into an array of indices (using validation rules of SIP-2334)
 
 cont path = "m/12381/3600/0/0";
 const childIndices: number[] = pathToIndices(path);
@@ -69,7 +69,7 @@ yarn run test
 
 ### Audit
 
-This repo was audited by Least Authority as part of [this security audit](https://github.com/ChainSafe/lodestar/blob/master/audits/2020-03-23_UTILITY_LIBRARIES.pdf), released 2020-03-23. Commit [`767c998`](https://github.com/ChainSafe/bls-hd-key/commit/767c998) verified in the report.
+This repo was audited by Least Authority as part of [this security audit](https://github.com/sila-chain-dev/lodestar/blob/master/audits/2020-03-23_UTILITY_LIBRARIES.pdf), released 2020-03-23. Commit [`767c998`](https://github.com/sila-chain-dev/bls-hd-key/commit/767c998) verified in the report.
 
 ### License
 

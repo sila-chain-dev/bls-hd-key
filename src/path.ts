@@ -1,11 +1,11 @@
-const ETH2_COIN_TYPE = 3600;
+const SIL2_COIN_TYPE = 3600;
 
 /**
  * Convert a derivation path to an array of indices,
- * verifying that the path conforms to [EIP-2334](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2334.md)
+ * verifying that the path conforms to [SIP-2334](https://github.com/sila-chain-dev/SIPs/blob/master/SIPS/sip-2334.md)
  * @param coinType - set to null to disable coin type verification
  */
-export function pathToIndices(path: string, coinType: number | null = ETH2_COIN_TYPE): number[] {
+export function pathToIndices(path: string, coinType: number | null = SIL2_COIN_TYPE): number[] {
   if (path.indexOf("'") !== -1) throw new Error("path should not contain \"'\" - hardened keys not supported");
   const components = path.split("/");
   if (components.length < 5) throw new Error("path should contain at least 5 levels separated by '/'");
